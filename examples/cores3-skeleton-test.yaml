@@ -1,0 +1,72 @@
+# Compile-test config ONLY. All secrets below are dummy values for local
+# compilation; never flash this to a real device or replace with real secrets.
+esphome:
+  name: muse-link-skeleton-test
+  friendly_name: Muse Link Skeleton Test
+
+esp32:
+  board: esp32-s3-devkitc-1
+  flash_size: 16MB
+  framework:
+    type: esp-idf
+
+psram:
+  mode: quad
+  speed: 80MHz
+
+external_components:
+  - source:
+      type: local
+      path: ../components
+    components: [muse_link]
+
+muse_link:
+  sdk_token: "dummy-token-for-compile-test"
+  device_name: "Skeleton Test"
+
+logger:
+  level: DEBUG
+
+api:
+  encryption:
+    # Dummy key: base64 of "0123456789abcdef0123456789abcdef". Not a real secret.
+    key: "MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY="
+
+ota:
+  - platform: esphome
+    password: "dummy-ota-password"
+
+wifi:
+  ssid: "dummy-ssid"
+  password: "dummy-wifi-password"
+  ap:
+    ssid: "Skeleton-Test Fallback"
+    password: "dummy-ap-password"
+
+captive_portal:
+
+web_server:
+  port: 80
+
+debug:
+
+sensor:
+  - platform: debug
+    free:
+      name: "Heap Free"
+    block:
+      name: "Heap Largest Block"
+    psram:
+      name: "PSRAM Free"
+  - platform: uptime
+    name: "Uptime"
+  - platform: wifi_signal
+    name: "WiFi Signal"
+    update_interval: 60s
+
+text_sensor:
+  - platform: version
+    name: "ESPHome Version"
+  - platform: wifi_info
+    ip_address:
+      name: "IP Address"

@@ -1,0 +1,61 @@
+# Baseline ESPHome config for M5Stack StampS3 (plain S007: ESP32-S3FN8,
+# 8MB flash, NO PSRAM). NOTE: without PSRAM the Muse home-network tunnel
+# does not fit upstream; this board is for skeleton/pairing/entity work and
+# as a stretch target, not the reference tunnel board. If the board is a
+# StampS3 BAT / Mini DIP (ESP32-S3-PICO-1-N8R8, 8MB PSRAM), add:
+#   psram: { mode: octal, speed: 80MHz }  # verify mode for the variant
+# Secrets in ESPHome secrets.yaml: wifi_ssid, wifi_password,
+# api_encryption_key, ota_password
+esphome:
+  name: muse-link-dev
+  friendly_name: Muse Link Dev
+
+esp32:
+  board: m5stack-stamps3
+  flash_size: 8MB
+  framework:
+    type: esp-idf
+
+logger:
+  level: DEBUG
+
+api:
+  encryption:
+    key: !secret api_encryption_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: "Muse-Link-Dev Fallback"
+    password: !secret ota_password
+
+captive_portal:
+
+web_server:
+  port: 80
+
+debug:
+
+sensor:
+  - platform: debug
+    free:
+      name: "Heap Free"
+    block:
+      name: "Heap Largest Block"
+  - platform: uptime
+    name: "Uptime"
+  - platform: wifi_signal
+    name: "WiFi Signal"
+    update_interval: 60s
+
+text_sensor:
+  - platform: version
+    name: "ESPHome Version"
+  - platform: wifi_info
+    ip_address:
+      name: "IP Address"
