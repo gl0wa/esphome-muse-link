@@ -9,7 +9,7 @@ Status: early development, not usable yet. The current `muse_link`
 component is a skeleton: it compiles and logs that it is up, but there is
 no pairing, session, discovery, or tunnel yet.
 
-Verified 2026-12-22: skeleton compiles with ESPHome 2026.12.2 /
+Verified 2026-12-22: skeleton compiles and runs on an M5Stack CoreS3 SE via ESPHome OTA (dashboard ESPHome 2026.11.0, firmware 1,261,888 bytes, heap free 258,512 B, PSRAM free 8,385,536 B, no crash loop). Skeleton also compiles with ESPHome 2026.12.2 /
 ESP-IDF 6.1.1 for ESP32-S3 (16MB flash, 8MB quad PSRAM) alongside
 `api:` and `web_server:` — firmware.ota.bin 846,592 bytes, ~237KB
 DIRAM remaining.
